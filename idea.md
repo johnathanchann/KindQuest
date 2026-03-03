@@ -393,7 +393,488 @@ KindQuest launches **completely free** with no monetization. Trust must be earne
 
 ---
 
-## 8. Open Design Questions
+## 8. User Personas
+
+These are the real humans we're designing for. Every feature decision should be tested against: "Does this help Maya? Does this scare off Jin?"
+
+### 8.1 Maya — "The Homesick International"
+
+- **Demographics:** 19, female, from Jakarta, Indonesia. First semester at Monash.
+- **Situation:** Arrived 2 months ago. Shares a house in Clayton with 3 strangers who keep to themselves. Knows nobody in her lectures. Eats lunch alone most days.
+- **Psychology:** Not shy — she was social back home. The problem is **context collapse**: her entire social network is 7 hours behind in a different timezone. She doesn't know *how* to start from zero.
+- **Pain:** Has downloaded Bumble BFF but never swiped — the idea of selling herself with a bio photo feels exhausting. She wants connection but can't bear the vulnerability of putting her face out there in a new country.
+- **What KindQuest gives her:** The avatar removes the appearance barrier. The Vibe Check asks questions she *wants* to answer. The structured quest ("Meet at Matheson Library") gives her a reason that isn't "I'm lonely" — it's "I'm on a quest."
+- **Her ideal first session:** Onboarding → matched within 2 hours → 3 cards exchanged by evening → quest scheduled for tomorrow → she has something to look forward to.
+
+### 8.2 Jin — "The Anxious Commuter"
+
+- **Demographics:** 21, male, domestic student from Dandenong. Third year, commutes 50 min each way.
+- **Situation:** He has a small friend group from high school, but they go to different unis. At Monash, he arrives for class and leaves immediately after. The campus feels like an airport — he passes through, never lands.
+- **Psychology:** Social anxiety. Not clinical, but enough that the thought of approaching a stranger at a club fair makes his chest tight. Online, he's articulate and funny. In person, he freezes until he's comfortable.
+- **Pain:** He *knows* he's missing out. He sees friend groups in the campus centre and feels a physical ache. But every "solution" requires him to be the initiator — join a club, talk to the person next to you in a lecture, go to O-Week events. He can't.
+- **What KindQuest gives him:** He doesn't have to initiate. The app initiates for him. The Conversation Cards mean he doesn't have to think of what to say. The quest gives the meetup *structure* — it's not "hang out" (terrifying), it's "complete this specific task together" (manageable).
+- **His ideal first session:** Slow onboarding he can do on the train → matched with someone who also answered "recharge in silence" → card exchange over 2 days (no rush) → a Study Quest at the library (low social pressure, parallel activity).
+
+### 8.3 Priya — "The Social Butterfly Who's Secretly Lonely"
+
+- **Demographics:** 20, female, domestic student, lives on campus in a residential hall.
+- **Situation:** She's in 3 clubs, has 400 Instagram followers from uni, goes to every social event. From the outside, she's thriving.
+- **Psychology:** She has many acquaintances but **zero deep connections**. Every interaction is surface-level. She's exhausted from performing "fine" all the time. She craves one real conversation where she doesn't have to be "on."
+- **Pain:** She can't use Bumble BFF because she'd match with people she already knows — and they'd see through the "I'm fine" mask. She needs anonymity to be vulnerable.
+- **What KindQuest gives her:** The blind match means she's just "Wanderer," not Priya-from-ResHall. The card "What's something you wish people asked you about?" finally gives her permission to go deep. She doesn't need another friend — she needs a *real* one.
+- **Her ideal first session:** Fast onboarding → Q6 (honesty slider) slides toward "Lonely" even though she'd never admit it publicly → matched with a Listener archetype → Talk Quest at a quiet cafe, not a crowded bar.
+
+### 8.4 Sam — "The Skeptic"
+
+- **Demographics:** 22, non-binary, domestic student, final year.
+- **Situation:** They've tried every app. Tinder for friends (didn't work). Yubo (felt like it was for teenagers). Discord servers (too impersonal). They're cynical about tech solutions to loneliness.
+- **Psychology:** Not lonely in the acute sense — more *resigned*. They've accepted that uni friendships are transactional. But there's a quiet part of them that hasn't given up.
+- **Pain:** Every new app promises authentic connection and delivers the same shallow experience. They'll try KindQuest but they'll be looking for reasons to delete it within 5 minutes.
+- **What KindQuest gives them:** The anti-addiction stance signals this isn't another engagement trap. The "no photos, no swiping" pitch is different enough to earn 5 more minutes. The Conversation Cards are genuinely interesting — not "what's your major?" If they complete one quest and it doesn't suck, they're converted.
+- **Their ideal first session:** Skeptical onboarding (but the questions are good enough to finish) → matched → cards are actually thought-provoking → they catch themselves smiling → they'd never admit it, but they tap "Ready for a Quest."
+
+---
+
+## 9. The Emotional Journey Map
+
+What users *feel* at each stage — and what we're designing for.
+
+### 9.1 The Arc
+
+```
+Emotional State Over Time:
+
+Download     Onboarding     Match      Cards       Quest Unlock    Meetup      After
+   |            |            |          |              |             |           |
+   |  Curious   | Understood | Excited  | Warming Up   | Nervous     | Genuine   | Belonging
+   |  Skeptical | Seen       | Hopeful  | Vulnerable   | Brave       | Real      | "I did it"
+   |            |            |          |              |             |           |
+   └────────────┴────────────┴──────────┴──────────────┴─────────────┴───────────┘
+
+   Anxiety:  ████░░░░░░   ██░░░░░░░░   ████░░░░░░   ██████░░░░   ████████░░   ████░░░░░░   ██░░░░░░░░
+   Trust:    ██░░░░░░░░   ████░░░░░░   ████░░░░░░   ██████░░░░   ██████░░░░   ████████░░   ██████████
+```
+
+### 9.2 Critical Emotional Moments
+
+**"The Seen Moment" (Onboarding, ~90 seconds in):**
+When the Starter Avatar appears, the user should feel: _"This thing gets me."_ The combination of items must feel *accurate*, not random. If someone picked "Rain on a window" and "Existential questions," their avatar better not have a party hat on it.
+
+**"The Hope Spike" (Match Received):**
+The match notification is the most delicate moment. Too hyped = pressure. Too casual = forgettable. The right tone: _"Someone's wavelength is close to yours. Curious?"_ — intrigue, not excitement.
+
+**"The Vulnerability Cliff" (Card #3):**
+By card 3, both users have shared something semi-personal. This is the moment where anxiety either drops (they feel reciprocated) or spikes (they feel exposed). The simultaneous reveal mechanic is critical here — you're never the only one being vulnerable.
+
+**"The Courage Threshold" (Tapping 'Ready for a Quest'):**
+This is the hardest tap in the entire app. The user is choosing to meet a stranger in person. The UI must communicate: "This is brave, and it's safe." The quest preview (specific location, specific activity, specific reward) makes the unknown *known* — that's what lowers the courage threshold.
+
+**"The Real Moment" (First 30 Seconds of Meetup):**
+The app can't control this, but it can prepare for it. The micro-challenge in the quest gives both people something to *do* instead of standing there saying "so... hi." "Find the hidden bench" means they're walking and looking, not staring at each other.
+
+**"The Afterglow" (Post-Quest, Walking Home):**
+This is the moment that creates retention. If the user walks home thinking _"That was actually... nice?"_ — they're coming back. The session summary validates: _"Quest complete. You met someone new today. That's rare and brave."_
+
+---
+
+## 10. Retention & Long-Term Engagement
+
+The first quest gets them. What keeps them coming back in week 2, month 2, semester 2?
+
+### 10.1 The "Day 2" Problem
+
+Most social apps lose 60% of users by day 2. Here's what a returning user sees:
+
+**If they have an active match:**
+- The chat lobby is front and centre. Their companion's avatar waves gently (idle animation).
+- Any unanswered Conversation Cards are highlighted.
+- If a quest is scheduled, a countdown banner shows at the top: _"Study Quest in 4 hours. Ready?"_
+
+**If their match expired or they parted ways:**
+- _"Your last quest is complete. Rest up — a new match is brewing."_
+- A countdown to their next match (max 24 hours, min 4 hours depending on pool size).
+- While waiting: they can browse their avatar, review past quest memories, or explore the item catalogue.
+
+**If they're new and haven't matched yet:**
+- _"Finding your wavelength... We're looking for someone who vibes like you."_
+- An estimated wait time (honest, not fake-short).
+- A mini single-player activity while waiting: "Journal Prompt" — a daily reflection question they answer privately. This keeps them in the app mindset without needing another person.
+
+### 10.2 The Weekly Rhythm
+
+KindQuest is designed around a **weekly cadence**, not a daily habit:
+
+| Day | Typical Activity |
+|---|---|
+| **Monday** | New match received. First Conversation Cards exchanged. |
+| **Tue–Wed** | Cards 2-5 exchanged. Free chat unlocks. Getting to know each other. |
+| **Thursday** | Quest unlocked (if mutual opt-in). Schedule for Fri/weekend. |
+| **Fri–Sun** | Quest completed. Party decision made. |
+| **Sunday night** | Weekly reflection: _"This week you met 1 new person and shared 4 cards. Your Party has 2 companions."_ |
+
+This rhythm means a user only needs ~10 minutes/day on the app. The real value is delivered offline.
+
+### 10.3 Streak-Free Engagement
+
+Instead of streaks (punish absence), KindQuest uses **"Story Arcs":**
+
+- Every 4 completed quests form a "Chapter."
+- Each Chapter has a themed reward (e.g., Chapter 1: "The First Steps" → "Pioneer's Cape").
+- Chapters don't expire. If you take a 3-week break, your Chapter progress is exactly where you left it.
+- The language is always welcoming back, never guilt-tripping: _"Welcome back, Wanderer. Your story continues."_
+
+### 10.4 The "Social Snowball"
+
+The Party system creates organic retention:
+
+- Once you have 2+ people in your Party, **Group Quests** unlock.
+- Group Quests mix your existing Party members with 1-2 strangers — expanding networks through trusted connections (friend-of-a-friend effect).
+- A Party of 4+ can create **Custom Quests** and invite others to join.
+- This means long-term users become *content creators* — they're generating new quest experiences for the community without us having to design them.
+
+---
+
+## 11. Group Quests (Level 5+ Feature)
+
+### 11.1 How Group Matching Works
+
+A Group Quest requires 3-4 people. The matching logic:
+
+1. **Anchor pair:** Two users who are already in each other's Parties (established trust).
+2. **+1 or +2 strangers:** Matched based on Neuro-Context compatibility with *both* anchor users.
+3. The anchor pair can see the strangers' avatars and vibe stats, and must **both approve** before the group forms.
+
+This means no one is ever thrown into a group of 3 strangers. There's always at least one known face.
+
+### 11.2 Group Chat Lobby
+
+- Same pixel-art room, but bigger. Each user has their own avatar position.
+- **Group Conversation Cards** are different — designed for 3-4 people:
+  - _"Everyone share: what's a controversial food opinion you hold?"_
+  - _"Go around: what's the most underrated spot on campus?"_
+  - _"Debate: is it okay to eat lunch alone? Why or why not?"_
+- Round-robin answering: each person answers in turn, then all answers reveal simultaneously.
+- Free chat unlocks after 2 group cards (lower threshold — groups have more natural momentum).
+
+### 11.3 Group Quest Types
+
+| Quest | Description | Group Size |
+|---|---|---|
+| **Potluck Quest** | Each person brings one homemade dish to a campus picnic spot. | 3-4 |
+| **Campus Trivia Walk** | Walk campus together, answer trivia questions about landmarks. | 3-4 |
+| **Study Marathon** | Book a group study room, survive 2 hours. Shared Scholar's Scroll reward. | 3-4 |
+| **Night Market Quest** | (Level 5+ evening) Explore the Monash night market together. | 3-4 |
+
+### 11.4 Group Dynamics Safety
+
+- Any member can silently leave the group at any time: _"You've stepped away from this quest. No one will be told why."_
+- If a group drops below 3, the quest is paused and remaining members are given the option to continue as a duo or reschedule.
+- Post-group quest: each user individually decides which group members to add to their Party. No "group add" — every friendship is opt-in.
+
+---
+
+## 12. The Mentor System (Level 15+ Feature)
+
+### 12.1 What Mentors Do
+
+A Mentor is a experienced user who has completed 10+ quests and demonstrated consistent, kind behaviour. They are paired with **brand-new users** during their first 48 hours.
+
+**The Mentor's role:**
+- They appear as a special NPC-like presence in the new user's first match lobby.
+- They don't replace the match — they're an **additional companion** for the first session only.
+- They send 1-2 welcome messages: _"Hey! I remember my first match — it felt weird but trust the process. The cards are fun."_
+- They can answer questions about how the app works.
+- After the new user's first quest, the Mentor fades out with: _"You've got this from here. See you on campus maybe."_
+
+### 12.2 Why This Works
+
+- New users have a safety net — someone who's been through it.
+- Mentors get a powerful emotional reward (helping someone) and the Mentor's Crown item.
+- It creates a culture of "paying it forward" — today's mentee becomes tomorrow's mentor.
+
+### 12.3 Mentor Selection
+
+Not everyone at Level 15 qualifies. Requirements:
+- Zero reports against them.
+- At least 3 Party members (proves they form lasting connections).
+- Opted in to mentoring (never forced).
+- Max 2 active mentees at a time (prevents burnout).
+
+---
+
+## 13. Notification Strategy
+
+Notifications are the most dangerous touchpoint. One wrong push notification creates anxiety or annoyance. Every notification must pass the **"Would I be glad I saw this?"** test.
+
+### 13.1 Notification Types
+
+| Event | Channel | Tone | Timing |
+|---|---|---|---|
+| New match found | Push + In-app | _"Someone's wavelength is close to yours. Curious?"_ | Immediate |
+| Companion answered a card | In-app only | _"Your companion shared something. Ready to see?"_ | Never push — let them discover it |
+| Quest unlocked (both opted in) | Push + In-app | _"Quest unlocked! Time to plan your adventure."_ | Immediate |
+| Quest reminder | Push | _"Quest begins in 2 hours. Your companion awaits."_ | 2 hours before |
+| Quest starting now | Push | _"Time to head out. [Location Name] is waiting."_ | At scheduled time |
+| Quest check-in | Push (discreet) | _"How's it going?"_ 👍 / 👎 / 🆘 | 30 min into quest |
+| Post-quest | Push | _"Quest complete! See what you've earned."_ | Immediately after QR scan |
+| Match expiring (no activity) | In-app only | _"Your companion is still waiting. No rush."_ | 36 hours of silence |
+| Welcome back (after absence) | Push (once) | _"Welcome back, Wanderer. Your story continues."_ | After 7+ days away |
+| Weekly reflection | In-app only | _"This week: 1 quest completed, 4 cards shared."_ | Sunday 7PM |
+
+### 13.2 Hard Rules
+
+- **Max 2 push notifications per day.** Ever. For any reason.
+- **No notification sounds by default.** Silent push only. Users opt into sounds.
+- **Never notify about things that create anxiety:** no "X is typing," no "X was last active 2 hours ago," no "You have unread messages (3)." Badge counts are disabled by default.
+- **Notification language is always warm, never urgent.** "Awaits" not "waiting for you." "Curious?" not "Don't miss out."
+
+---
+
+## 14. Voice & Tone Guide
+
+KindQuest has a distinct personality. It speaks like a **wise, gentle friend who happens to be an 8-bit game narrator.** Not corporate. Not overly casual. Not cringey-enthusiastic.
+
+### 14.1 The Voice
+
+| Attribute | What It Sounds Like | What It Doesn't Sound Like |
+|---|---|---|
+| **Warm** | "That takes nothing away from you." | "Sorry for the inconvenience!" |
+| **Calm** | "No rush." | "Hurry before your match expires!" |
+| **Encouraging** | "That's rare and brave." | "Great job! 🎉🎉🎉" |
+| **Honest** | "Life happens." | "We're sorry you had a bad experience!" |
+| **Playful** | "Your companion awaits." | "OMG someone matched with you!!!" |
+| **Respectful** | "No questions asked." | "Tell us why you're leaving!" |
+
+### 14.2 Key Phrases
+
+These phrases define the brand voice and should appear consistently:
+
+- **"No rush."** — Used whenever there's a waiting state. Removes time pressure.
+- **"No questions asked."** — Used for any exit/block/leave action. Removes guilt.
+- **"Your story continues."** — Used for returns after absence. Removes shame.
+- **"That's rare and brave."** — Used after completing a quest. Validates the courage it took.
+- **"Your companion."** — How we refer to the other person. Never "your match" (transactional) or "your friend" (presumptuous).
+
+### 14.3 Error & Empty States
+
+Error messages are often where apps reveal they don't care. KindQuest treats errors as moments of kindness:
+
+| State | Message |
+|---|---|
+| No matches available | _"The world's a bit quiet right now. We're looking for your wavelength. Check back soon — or take a walk. Fresh air helps."_ |
+| Server error | _"Something went sideways on our end. Your progress is safe. We're fixing it."_ |
+| No internet | _"Looks like you're offline. Your avatar will be here when you're back."_ |
+| Empty Party list | _"Your party is empty — but every great adventure starts solo. Your first companion is out there."_ |
+| Quest location closed | _"[Location] isn't available right now. We'll suggest a new spot."_ |
+
+### 14.4 Things We Never Say
+
+- "Don't miss out" / "Limited time" / "Act now" — FOMO language
+- "Your friend" — until they've actually met and added to Party
+- "Sorry" without substance — empty corporate apologies
+- "Congratulations!" — too formal, too corporate
+- Any language that implies the user did something wrong for being inactive
+
+---
+
+## 15. Competitive Landscape & Differentiation
+
+### 15.1 Why Existing Apps Fail for Our Users
+
+| App | What It Does | Why It Fails for Lonely Students |
+|---|---|---|
+| **Tinder / Hinge** | Photo-first matching for dating | Visual bias. Social anxiety from photos. Not designed for friendship. |
+| **Bumble BFF** | Photo-first matching for friendship | Same visual bias problem. "Sell yourself" bios create performance anxiety. No path to IRL meetup. |
+| **Yubo** | Live video social for Gen Z | Video-first = maximum vulnerability. Feels performative. Skews young (15-17). |
+| **Meetup** | Event-based group socializing | Requires showing up to a room of strangers alone. Terrifying for anxious users. |
+| **Discord** | Text-based community servers | Impersonal. Large groups. Hard to form 1:1 bonds. Stays digital forever. |
+| **BeReal** | Spontaneous photo sharing | Voyeuristic, not connective. You see people's lives but never interact meaningfully. |
+| **Uni club sign-ups** | In-person social infrastructure | Requires self-initiation. Overwhelming choice. No guarantees of connection. |
+
+### 15.2 KindQuest's Moat
+
+What makes us structurally different, not just aesthetically different:
+
+1. **Blind by design, not by gimmick.** We don't "hide photos" as a feature — we built the entire identity system around avatars. There's nothing to reveal early because photos were never part of the model.
+2. **The quest structure replaces the hardest part.** Other apps end at "now go meet up" with zero guidance. We design the meetup: where, when, what to do, how long.
+3. **Anti-addiction is architecture, not marketing.** One match at a time, no scroll, no streaks, daily caps — these are structural constraints, not toggleable settings.
+4. **Earned trust signals.** When you see someone's avatar with a Companion's Ring, that's 30 days of maintained friendship. No other app surfaces behavioral proof of kindness.
+5. **Geo-fencing creates guaranteed proximity.** Every match is someone you could walk to in 10 minutes. No long-distance chat purgatory.
+
+---
+
+## 16. Edge Cases & Failure Modes
+
+### 16.1 Small Pool Problem
+
+**Scenario:** It's week 1 and only 40 people have signed up. Match quality drops because there aren't enough compatible users.
+
+**Solution:**
+- Widen the matching radius (accept lower resonance matches but frame them as "Curious" — complement matches).
+- Increase match cooldown from 24 hours to 48 hours (slows consumption of the limited pool).
+- Display honest wait times: _"We're growing. Your next match may take a little longer — but it'll be worth the wait."_
+- Activate the "Journal Prompt" feature (single-player reflection) to keep solo users engaged while the pool builds.
+
+### 16.2 Repeat Match Exhaustion
+
+**Scenario:** After 3 months in a small geo-fenced pool, a user has been matched with most compatible users.
+
+**Solution:**
+- Introduce **"Re-Match"** — users who previously "Parted Ways" can be offered again after 60 days with a new set of Conversation Cards. People change. _"You crossed paths with Wanderer before. Want to try a new chapter?"_
+- Unlock **cross-campus matching** once the user hits Level 10 (e.g., Monash Caulfield, future campuses).
+- Push toward Group Quests — even if 1:1 matches are exhausted, group combinations are exponentially larger.
+
+### 16.3 Manipulation & Bad Actors
+
+**Scenario:** Someone uses the app to find vulnerable people (Q6 slider = "Lonely") and exploit them.
+
+**Solution:**
+- Users who slide toward "Lonely" are NEVER shown to other users. It's a **system-side input only** — it affects who they're matched with (Listener archetypes), but no one ever sees their loneliness score.
+- First-match monitoring: new users' first 3 chat sessions have elevated sentiment analysis.
+- Pattern detection: if a user is repeatedly reported after quest meetups, they're silently suspended pending review.
+- The "I'm worried about this person" report category enables bystander intervention.
+
+### 16.4 Cultural Sensitivity
+
+**Scenario:** International students from conservative cultures may have different boundaries around cross-gender meetups, physical proximity, or certain quest activities (e.g., meeting at a bar).
+
+**Solution:**
+- Onboarding includes an optional (not mandatory) **"Comfort Preferences"** screen after the Vibe Check:
+  - _"Would you prefer to be matched with someone of the same gender?"_ (Yes / No preference / Rather not say)
+  - _"Are there any quest locations you'd prefer to avoid?"_ (Bars & pubs / Off-campus / Evening meetups)
+- These preferences are respected silently — never surfaced to the other user.
+- Quest alternatives: every quest type has a variant that doesn't involve food, alcohol, or evening hours.
+
+### 16.5 Accessibility
+
+**Scenario:** A visually impaired user can't see the pixel-art avatars or room animations.
+
+**Solution:**
+- Every avatar has a **text description** auto-generated from its items: _"A character with a Moonlight Glow aura, wearing a Thought Bubble hat, in cool blue tones. Earned items: Coffee Badge, Trailblazer Boots."_
+- Screen reader support for all Conversation Cards (text-based by nature — already accessible).
+- High-contrast mode that replaces pixel art with clear, bold shapes.
+- Quest locations include accessibility notes: _"Matheson Library Level 2 — elevator access available."_
+- Reduced motion option: disables all animations, replaces with static states.
+
+### 16.6 Account Abuse
+
+**Scenario:** Someone creates multiple accounts to get more matches or stalk a specific person.
+
+**Solution:**
+- Sign-up requires a `.edu` university email (Monash = `@student.monash.edu`). One account per email.
+- Device fingerprinting as a secondary check.
+- If a blocked user creates a new account, the Vibe Check answers + device ID flag it for review.
+
+---
+
+## 17. Privacy Architecture
+
+### 17.1 Data We Collect & Why
+
+| Data | Why | Stored How | Visible To |
+|---|---|---|---|
+| University email | Account verification | Hashed, never displayed | System only |
+| Vibe Check answers | Matching algorithm input | Encrypted at rest | System only — never shown to other users |
+| Q6 loneliness slider | Matching sensitivity | Encrypted, ephemeral (re-asked each session) | System only — NEVER shown to anyone |
+| Avatar configuration | Visual identity | Plaintext (non-sensitive) | Other matched users |
+| Chat messages | Communication | Encrypted in transit + at rest | Matched pair only |
+| Quest completion records | XP, items, Party history | Encrypted at rest | User's own profile |
+| Real first name | Post-quest reveal | Encrypted at rest | Revealed only after quest completion |
+| Location (during quest) | QR verification proximity | Ephemeral — deleted after quest ends | System only |
+
+### 17.2 Data We Never Collect
+
+- Photos (there's no upload mechanism)
+- Last name
+- Phone number (not required for sign-up)
+- Social media handles
+- Precise location outside of active quests
+- Chat content for advertising or training
+
+### 17.3 Data Deletion
+
+- Users can delete their account at any time. All data is purged within 48 hours.
+- Chat history is deleted from both sides when either user deletes their account.
+- The other user sees: _"This companion's story has ended. Their messages have been archived."_
+
+### 17.4 The Privacy Promise (User-Facing)
+
+Displayed during onboarding: _"We don't store your face. We don't sell your words. We don't track where you go. The only thing we keep is proof that you showed up for someone — and that's yours to delete anytime."_
+
+---
+
+## 18. Feature Roadmap
+
+### Phase 1: MVP ("The First Quest")
+**Goal:** Prove that strangers will meet in real life through this mechanic.
+
+- University email sign-up
+- 7-question Vibe Check + Starter Avatar
+- Neuro-Context matching (1 match at a time)
+- Conversation Cards (5 per match)
+- Free chat (after 3 cards)
+- 4 Sidequest types (Study / Talk / Explore / Fun)
+- QR code meetup verification
+- XP + 8 avatar items
+- Basic reporting & blocking
+- Geo-fenced to Monash Clayton
+
+### Phase 2: "The Party Grows"
+**Goal:** Retention — make users come back for month 2.
+
+- Party system (persistent friends)
+- Group Quests (3-4 person)
+- Mentor system (Level 15)
+- Mini-games in chat (Pixel Canvas, Would You Rather, Song Swap)
+- Weekly reflection summaries
+- Chapter system (quest arcs with themed rewards)
+- Custom quests (Level 10, Party members only)
+- Expanded avatar item catalogue (20+ items)
+- Journal Prompts (single-player while waiting)
+
+### Phase 3: "New Worlds"
+**Goal:** Scale to other campuses.
+
+- Multi-campus support (Monash Caulfield, then other Melbourne unis)
+- Cross-campus matching (Level 10+ users)
+- Campus-specific quest locations (auto-generated from verified locations)
+- University partnerships (B2B wellbeing tool pitch)
+- Sponsored quests (local businesses)
+- Onboarding V2 (test 5-question variant based on data)
+
+### Phase 4: "The Open World"
+**Goal:** Evolve beyond university.
+
+- Open to non-university users (young professionals, community groups)
+- City-level geo-fencing (replace campus with neighbourhoods)
+- Community-created quest templates
+- API for university wellbeing teams to create custom quests
+- Premium tier (second match slot)
+- International expansion (other countries' universities)
+
+---
+
+## 19. The "Kindness Engine" — Cultural Design
+
+KindQuest isn't just a product — it's a **culture.** Every design choice either reinforces or erodes the culture of kindness. This section defines the cultural principles that govern decisions when the design doc doesn't have a specific answer.
+
+### 19.1 The Three Laws of KindQuest
+
+1. **Protect the vulnerable.** When in doubt, design for the loneliest, most anxious user in the room. If a feature could harm them, it doesn't ship.
+2. **Reward showing up, not showing off.** Status comes from action (completing quests, maintaining friendships), never from accumulation (follower counts, match numbers, time spent).
+3. **Make leaving easy.** A user who leaves should feel respected, not guilted. If they come back, they should feel welcomed, not punished. The highest compliment is: "I didn't need the app anymore because it worked."
+
+### 19.2 The "Graduation" Philosophy
+
+The ultimate success state is a user who **doesn't need KindQuest anymore.** They've built a real social network through quests, their Party is full, and they have a genuine friend group. The app becomes a background tool for occasionally meeting new people, not a daily dependency.
+
+This is the opposite of every social app's growth model — and that's the point.
+
+_"We succeed when you don't need us."_
+
+---
+
+## 20. Open Design Questions
 
 These need to be resolved through user testing:
 
@@ -401,6 +882,9 @@ These need to be resolved through user testing:
 2. **Should the Conversation Card phase be time-limited?** Currently no time pressure — but does it stall without one?
 3. **Is "one match at a time" too restrictive?** It forces intentionality but could frustrate impatient users. Test 1 vs 2 concurrent matches.
 4. **When should real names be revealed?** Currently after first quest. Some users may want it sooner (after card phase).
-5. **Group Quests (Level 5+):** How do you match 3-4 compatible strangers? Does the Conversation Card mechanic work in a group chat?
-6. **How aggressively should the app nudge toward quests?** Too much = pressure. Too little = users stay in chat purgatory forever.
-7. **Accessibility:** How does the 8-bit aesthetic work for visually impaired users? Screen reader support for avatar descriptions.
+5. **How aggressively should the app nudge toward quests?** Too much = pressure. Too little = users stay in chat purgatory forever.
+6. **Accessibility:** How does the 8-bit aesthetic work for visually impaired users? Screen reader support for avatar descriptions.
+7. **Q6 re-ask frequency:** Currently re-asked each session. Is that too much? Should it be weekly?
+8. **Match cooldown after "Pass the Torch":** Currently 24 hours. Does that feel too long for eager users or too short for recovering users?
+9. **Mentor intrusiveness:** Does having a Mentor in the first lobby help or overwhelm new users? A/B test mentor vs no mentor.
+10. **Cultural comfort preferences:** Should these be asked during onboarding or hidden in settings? Asking openly normalizes them but adds onboarding length.

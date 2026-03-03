@@ -23,6 +23,7 @@ KindQuest is a **"Gamified Utility"** — not a game, but a functional connectio
 | **Anti-Dopamine** | No infinite scroll. The app's goal is to get users *off* the app and into the real world |
 | **Kindness-First** | Every interaction is scaffolded to reduce anxiety and maximize warmth |
 | **Earned, Not Bought** | Avatar items come from real-world actions, never credit cards |
+| **Graduation Goal** | We succeed when you don't need us |
 
 ## Core User Journey
 
@@ -48,8 +49,21 @@ KindQuest is a **"Gamified Utility"** — not a game, but a functional connectio
       |                     -> +150 XP + quest-specific avatar item
       v
 [Party System]        Add to Party (persistent friends) or Part Ways
-                            -> XP unlocks: group quests, custom quests, mentor status
+      |                     -> Group Quests (3-4 people) at Level 5
+      |                     -> Custom Quests at Level 10
+      v
+[Mentor System]       Level 15 users welcome newcomers
+                            -> The cycle continues
 ```
+
+## Who We're Building For
+
+| Persona | Situation | What KindQuest Gives Them |
+|---|---|---|
+| **Maya** — The Homesick International | 19, from Jakarta. Knows nobody. Eats lunch alone. | Avatar removes appearance barrier. Quest gives a reason beyond "I'm lonely." |
+| **Jin** — The Anxious Commuter | 21, domestic. Commutes 50 min. Campus is an airport. | App initiates for him. Cards replace small talk. Study Quest = low pressure. |
+| **Priya** — The Secretly Lonely Butterfly | 20, 400 followers, zero deep connections. | Blind match = anonymity to be vulnerable. Permission to go deep. |
+| **Sam** — The Skeptic | 22, tried every app. Cynical but not hopeless. | Anti-addiction signals authenticity. Cards are interesting enough to earn 5 more minutes. |
 
 ## Design System: "Kind Vibe"
 
@@ -59,67 +73,52 @@ KindQuest is a **"Gamified Utility"** — not a game, but a functional connectio
 | **Palette** | Earth tones — Sage `#8fae8b`, Earth `#b5a48a`, Slate `#7a8b9a`, Cream `#f5f0e8` |
 | **Forbidden colors** | No reds, neons, pure black/white — cortisol-lowering design |
 | **Typography** | Pixel font for headings, clean sans-serif for body |
-| **Animation** | Gentle ease-in/out, pixel micro-animations, no jarring transitions |
-| **Sound** | All opt-in. Soft organic clicks, music box notifications |
+| **Animation** | Gentle ease-in/out, pixel micro-animations, floating lanterns not confetti |
+| **Sound** | All opt-in. Soft organic clicks, music box chime notifications |
+| **Voice** | Warm, calm, encouraging, honest. Never urgent, never corporate. |
 
 ### Anti-Addiction Patterns
 
 - No infinite scroll — one match at a time
-- No read receipts, no online status
+- No read receipts, no online status, no badge counts
 - No streak mechanics — never punish absence
 - Daily interaction cap (3 new Conversation Cards/day)
 - Gentle exit nudge after 20 min in-app
-- Session summary on close
+- Max 2 push notifications per day
 
-## Avatar & Identity System
+## Feature Roadmap
 
-Users build a **Meta-Character** instead of a profile:
-
-- **No face uploads** — 8-bit avatar only
-- **Starter items** generated from onboarding answers (aura, head item, color palette)
-- **Earned items** are trophies of real experiences:
-
-| Item | Earned By | Signals |
+| Phase | Name | Focus |
 |---|---|---|
-| Coffee Badge | Talk Quest at a cafe | "I show up for conversations" |
-| Trailblazer Boots | Explore Quest | "I'm up for adventures" |
-| Scholar's Scroll | 3 Study Quests | "Reliable study partner" |
-| Companion's Ring | 30 days in someone's Party | "I maintain friendships" |
-| Mentor's Crown | Welcome 5 new users | "I help people feel at home" |
+| **1** | The First Quest | MVP — prove strangers will meet IRL through this mechanic |
+| **2** | The Party Grows | Retention — Party system, Group Quests, Mentors, mini-games |
+| **3** | New Worlds | Scale — multi-campus, university partnerships, sponsored quests |
+| **4** | The Open World | Evolve — beyond university, city-level, community-created quests |
 
-## Safety & Moderation
+## Safety & Privacy
 
 - **No photo sharing** in chat — blind stays blind until meetup
-- **One-tap report** (shield icon, always accessible)
-- **"I'm worried about this person"** report triggers priority review
+- **All quest locations are public campus spaces** (daylight preferred)
+- **In-quest SOS** silently alerts campus security
 - **Silent blocking** — blocked user sees match as "gracefully expired"
-- **All quest locations are public campus spaces** (no off-campus at launch)
-- **Daylight-preferred quests** (9AM–6PM default; evening unlocks at Level 5+)
-- **In-quest check-in** at 30 min with discreet SOS option
-- **No-show handling** — empathetic messaging, no public shame, internal cooldown after repeat offenses
+- **One `.edu` email per account** — no duplicate accounts
+- **No data selling. No ad tracking. Full deletion on request.**
+- **Loneliness score (Q6) is system-only** — never visible to any user
 
 ## Launch Strategy: "The Monash Blitz"
 
 - **Target:** International & isolated students at Monash University (Clayton Campus)
 - **Geo-fenced** to ~2km radius of Clayton for match density
-- **3-week guerrilla rollout:** mystery stickers → reveal posters → launch day scavenger hunt
+- **3-week guerrilla rollout:** mystery stickers -> reveal posters -> launch day scavenger hunt
 - **Month 1 targets:** 300 sign-ups, >50% quest completion rate, >40% D7 retention
-
-## Monetization Philosophy
-
-**Free at launch. No ads. No data selling. No loot boxes. No paid cosmetics.**
-
-Future (values-aligned only):
-- University partnerships (B2B — student wellbeing tool)
-- Sponsored quest locations (business pays, not user)
-- Premium tier (extra match slot — never pay-to-win)
+- **North star metric:** Real-world meetups completed > app engagement time
 
 ## Project Structure
 
 ```
 KindQuest/
 ├── README.md              # This file — project overview
-├── idea.md                # Full design strategy document (detailed specs)
+├── idea.md                # Full design strategy document (~800 lines of detailed specs)
 ├── docs/                  # Detailed design docs (created during build)
 ├── app/                   # Application source code
 ├── prisma/                # Database schema
@@ -132,29 +131,34 @@ KindQuest/
 
 ## Status
 
-- [x] Idea & design strategy
-- [x] Onboarding flow design (7-question Vibe Check)
-- [x] Avatar system design (starter items + earned loot table)
-- [x] Matching algorithm design (Neuro-Context, 70/30 mirror/complement)
-- [x] Sidequest mechanic design (trigger, quest types, no-show handling)
-- [x] Chat & icebreaker design (Conversation Cards, mini-games, anti-toxicity)
-- [x] Safety & moderation framework
+### Design (Complete)
+- [x] Core user journey (Hero's Path)
+- [x] Onboarding flow (7-question Vibe Check + avatar generation)
+- [x] Matching algorithm (Neuro-Context, 70/30 mirror/complement)
+- [x] Chat system (Conversation Cards, mini-games, anti-toxicity)
+- [x] Sidequest mechanics (trigger, 4 quest types, scheduling, no-show handling)
+- [x] Reward loop (XP, leveling, earned avatar items)
+- [x] Group Quests (Level 5+ — anchor pair + strangers)
+- [x] Mentor system (Level 15+ — welcoming new users)
+- [x] Design system (palette, typography, animation, sound)
+- [x] Voice & tone guide (key phrases, error states, brand personality)
+- [x] Safety & moderation (reporting, blocking, safe meetup, SOS)
+- [x] Privacy architecture (data inventory, deletion, zero-tracking)
+- [x] User personas (Maya, Jin, Priya, Sam)
+- [x] Emotional journey map (anxiety/trust curves across each stage)
+- [x] Retention strategy (weekly rhythm, Chapters, Social Snowball)
+- [x] Notification strategy (types, timing, hard rules)
+- [x] Competitive analysis & moat
+- [x] Edge cases & failure modes (small pool, manipulation, accessibility, cultural sensitivity)
 - [x] Monetization philosophy
 - [x] Launch strategy & success metrics
+- [x] Feature roadmap (4 phases)
+- [x] Cultural design principles (Three Laws, Graduation Philosophy)
+
+### Build (Pending)
 - [ ] Tech stack selection
+- [ ] Database schema
 - [ ] Build phase
-
-## Open Design Questions
-
-To be resolved through user testing:
-
-1. Is 7 onboarding questions too many? (test 5-question variant)
-2. Should Conversation Cards be time-limited?
-3. Is one-match-at-a-time too restrictive? (test 1 vs 2 concurrent)
-4. When should real names be revealed? (after quest vs after card phase)
-5. How do Group Quests (Level 5+) work in a multi-person chat?
-6. How aggressively should the app nudge toward quests?
-7. Accessibility: screen reader support for 8-bit avatar descriptions
 
 ## License
 
