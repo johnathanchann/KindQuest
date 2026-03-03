@@ -22,62 +22,105 @@ KindQuest is a **"Gamified Utility"** — not a game, but a functional connectio
 | **Digital Mask** | Customizable 8-bit avatars provide psychological safety for shy/anxious users |
 | **Anti-Dopamine** | No infinite scroll. The app's goal is to get users *off* the app and into the real world |
 | **Kindness-First** | Every interaction is scaffolded to reduce anxiety and maximize warmth |
+| **Earned, Not Bought** | Avatar items come from real-world actions, never credit cards |
 
 ## Core User Journey
 
 ```
-[Onboarding]          Answer psychographic "Vibe Check" questions
-      |                     -> Generates your Starter Avatar
+[Onboarding]          7-question "Vibe Check" — no typing, just picks
+      |                     -> Generates Starter Avatar with 3 trait items
       v
-[Blind Match]         Matched on mindset compatibility
-      |                     -> See avatar + vibe resonance, NOT a face
+[Blind Match]         Neuro-Context pairing (70% mirror / 30% complement)
+      |                     -> See avatar + fuzzy resonance label, NOT a face
+      |                     -> One match at a time. No swiping.
       v
-[Gamified Chat]       Pixel-art chat lobby with collaborative mini-games
-      |                     -> Icebreakers replace awkward small talk
+[Chat Lobby]          Pixel-art room with Conversation Cards
+      |                     -> 5 icebreaker prompts replace "hey what's up"
+      |                     -> Free chat unlocks after 3 cards
+      |                     -> Mini-games: shared canvas, would-you-rather, song swap
       v
-[Sidequest]           Real-world meetup quest unlocked
-      |                     -> "Meet at [Campus Cafe] to refill Social Energy"
+[Sidequest]           Mutual opt-in after 3+ cards completed
+      |                     -> 4 quest types: Study / Talk / Explore / Fun
+      |                     -> Specific campus location + micro-challenge
       v
-[Reward Loop]         Scan QR codes at meetup -> Earn XP & avatar loot
+[Meetup]              QR code scan verifies both showed up
+      |                     -> Real names revealed (the earned moment)
+      |                     -> +150 XP + quest-specific avatar item
+      v
+[Party System]        Add to Party (persistent friends) or Part Ways
+                            -> XP unlocks: group quests, custom quests, mentor status
 ```
 
 ## Design System: "Kind Vibe"
 
-- **Aesthetic:** Nostalgic 8-bit / Stardew Valley pixel art
-- **Palette:** Calming earth tones — Sage Green, Soft Brown, Slate Blue
-- **No "Notification Red"** or aggressive colors (cortisol-lowering design)
-- **Anti-addiction UI** — encourages leaving the app, not staying on it
+| Element | Approach |
+|---|---|
+| **Aesthetic** | Nostalgic 8-bit / Stardew Valley pixel art |
+| **Palette** | Earth tones — Sage `#8fae8b`, Earth `#b5a48a`, Slate `#7a8b9a`, Cream `#f5f0e8` |
+| **Forbidden colors** | No reds, neons, pure black/white — cortisol-lowering design |
+| **Typography** | Pixel font for headings, clean sans-serif for body |
+| **Animation** | Gentle ease-in/out, pixel micro-animations, no jarring transitions |
+| **Sound** | All opt-in. Soft organic clicks, music box notifications |
+
+### Anti-Addiction Patterns
+
+- No infinite scroll — one match at a time
+- No read receipts, no online status
+- No streak mechanics — never punish absence
+- Daily interaction cap (3 new Conversation Cards/day)
+- Gentle exit nudge after 20 min in-app
+- Session summary on close
 
 ## Avatar & Identity System
 
 Users build a **Meta-Character** instead of a profile:
 
 - **No face uploads** — 8-bit avatar only
-- **Wearable items signal personality**, not status:
-  - Headphones → Audiophile / Introspective
-  - Glowing Book → Deep Thinker
-  - Shield → Guardian / Good Listener
-- Items are earned through real-world meetups, not purchases
+- **Starter items** generated from onboarding answers (aura, head item, color palette)
+- **Earned items** are trophies of real experiences:
+
+| Item | Earned By | Signals |
+|---|---|---|
+| Coffee Badge | Talk Quest at a cafe | "I show up for conversations" |
+| Trailblazer Boots | Explore Quest | "I'm up for adventures" |
+| Scholar's Scroll | 3 Study Quests | "Reliable study partner" |
+| Companion's Ring | 30 days in someone's Party | "I maintain friendships" |
+| Mentor's Crown | Welcome 5 new users | "I help people feel at home" |
+
+## Safety & Moderation
+
+- **No photo sharing** in chat — blind stays blind until meetup
+- **One-tap report** (shield icon, always accessible)
+- **"I'm worried about this person"** report triggers priority review
+- **Silent blocking** — blocked user sees match as "gracefully expired"
+- **All quest locations are public campus spaces** (no off-campus at launch)
+- **Daylight-preferred quests** (9AM–6PM default; evening unlocks at Level 5+)
+- **In-quest check-in** at 30 min with discreet SOS option
+- **No-show handling** — empathetic messaging, no public shame, internal cooldown after repeat offenses
 
 ## Launch Strategy: "The Monash Blitz"
 
 - **Target:** International & isolated students at Monash University (Clayton Campus)
-- **Geo-fenced** to Clayton to guarantee match density
-- **Guerrilla marketing:** Mystery 8-bit stickers with QR codes — *"Player 2 Found. Scan to Connect."*
-- **Success metric:** Real-world meetups completed > app engagement time
+- **Geo-fenced** to ~2km radius of Clayton for match density
+- **3-week guerrilla rollout:** mystery stickers → reveal posters → launch day scavenger hunt
+- **Month 1 targets:** 300 sign-ups, >50% quest completion rate, >40% D7 retention
+
+## Monetization Philosophy
+
+**Free at launch. No ads. No data selling. No loot boxes. No paid cosmetics.**
+
+Future (values-aligned only):
+- University partnerships (B2B — student wellbeing tool)
+- Sponsored quest locations (business pays, not user)
+- Premium tier (extra match slot — never pay-to-win)
 
 ## Project Structure
 
 ```
 KindQuest/
-├── README.md              # This file — project overview & build guide
-├── idea.md                # Full idea & design strategy document
+├── README.md              # This file — project overview
+├── idea.md                # Full design strategy document (detailed specs)
 ├── docs/                  # Detailed design docs (created during build)
-│   ├── onboarding.md      # Onboarding flow spec
-│   ├── matching.md        # Matching algorithm design
-│   ├── chat.md            # Chat & mini-game mechanics
-│   ├── quests.md          # Sidequest system design
-│   └── avatar.md          # Avatar & item taxonomy
 ├── app/                   # Application source code
 ├── prisma/                # Database schema
 └── public/                # Static assets & pixel art
@@ -89,28 +132,29 @@ KindQuest/
 
 ## Status
 
-- [x] Idea & design strategy (`idea.md`)
-- [ ] Onboarding flow design
-- [ ] Avatar system taxonomy
-- [ ] Matching algorithm design
-- [ ] Sidequest mechanic design
-- [ ] Chat & icebreaker design
+- [x] Idea & design strategy
+- [x] Onboarding flow design (7-question Vibe Check)
+- [x] Avatar system design (starter items + earned loot table)
+- [x] Matching algorithm design (Neuro-Context, 70/30 mirror/complement)
+- [x] Sidequest mechanic design (trigger, quest types, no-show handling)
+- [x] Chat & icebreaker design (Conversation Cards, mini-games, anti-toxicity)
+- [x] Safety & moderation framework
+- [x] Monetization philosophy
+- [x] Launch strategy & success metrics
 - [ ] Tech stack selection
 - [ ] Build phase
 
-## Design Decisions to Refine
+## Open Design Questions
 
-These areas need deeper design work before building:
+To be resolved through user testing:
 
-1. **Sidequest triggers** — What exactly unlocks a real-world quest? Message count? Mutual opt-in? Time gate?
-2. **Avatar item meaning** — How to signal personality without creating a new form of visual bias
-3. **No-show handling** — Graceful failure state when someone doesn't show up to a meetup
-4. **Match display language** — Fuzzy resonance labels vs exact percentages (avoiding false expectations)
-5. **Safety & moderation** — Reporting, blocking, and safe meetup protocols for a university context
-
-## Contributing
-
-This project is in early design. Contributions to the design docs are welcome.
+1. Is 7 onboarding questions too many? (test 5-question variant)
+2. Should Conversation Cards be time-limited?
+3. Is one-match-at-a-time too restrictive? (test 1 vs 2 concurrent)
+4. When should real names be revealed? (after quest vs after card phase)
+5. How do Group Quests (Level 5+) work in a multi-person chat?
+6. How aggressively should the app nudge toward quests?
+7. Accessibility: screen reader support for 8-bit avatar descriptions
 
 ## License
 
