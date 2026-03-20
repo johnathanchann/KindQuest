@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "KindQuest",
+    "slug": "kindquest",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "kindquest",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f5f0e8"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.kindquest.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "KindQuest needs camera access to scan QR codes during quest meetups.",
+        "NSLocationWhenInUseUsageDescription": "KindQuest uses your location to verify you're near your campus for quests."
+      }
+    },
+    "android": {
+      "package": "com.kindquest.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#f5f0e8",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "KindQuest needs camera access to scan QR codes during quest meetups."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "KindQuest uses your location to verify you're near your campus for quests."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#8fae8b"
+        }
+      ]
+    ]
+  }
+}

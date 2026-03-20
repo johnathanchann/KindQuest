@@ -196,16 +196,27 @@ KindQuest/
 
 ### Build (In Progress)
 - [x] Tech stack decided (Expo + Supabase)
-- [x] Database schema designed
+- [x] Database schema designed (19 tables + RLS policies)
 - [x] Project structure designed
-- [ ] Initialize Expo project
-- [ ] Set up Supabase project + migrations
-- [ ] Implement onboarding flow
-- [ ] Build matching algorithm
-- [ ] Implement chat room with Conversation Cards
-- [ ] Quest system + QR verification
-- [ ] Push notifications
-- [ ] Beta testing
+- [x] Initialize Expo project (SDK 55, TypeScript, Expo Router)
+- [x] Supabase SQL migration (001_initial_schema.sql — all tables, RLS, triggers)
+- [x] Seed data (Monash Clayton campus, 12 locations, 27 avatar items)
+- [x] Auth flow (magic link login, .edu domain validation)
+- [x] Vibe Check onboarding (7 questions with localStorage persistence)
+- [x] Comfort preferences (gender pref, location comfort — UX fixes applied)
+- [x] Avatar screen (archetype derivation, starter items)
+- [x] Matching algorithm (7D vector encoding, cosine similarity, loneliness boost)
+- [x] Home screen (match display, waiting state, realtime subscription)
+- [x] Chat screen (Conversation Cards with simultaneous reveal, free chat after 3 cards)
+- [x] Quest screen (4 types, QR verification, cancel safety net, rewards)
+- [x] Profile screen (XP, level, stats)
+- [x] Design system constants (Kind Vibe colors, 30 card prompts, quest definitions, campus data)
+- [ ] Set up Supabase project (create instance, run migration)
+- [ ] Supabase Edge Functions (match, verify-qr, moderate)
+- [ ] Push notifications (expo-notifications)
+- [ ] Pixel art assets (avatar sprites, room backgrounds)
+- [ ] Polish (animations, sounds, responsive)
+- [ ] Beta testing with 10-20 Monash students
 
 ## License
 
