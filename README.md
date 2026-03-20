@@ -65,6 +65,20 @@ KindQuest is a **"Gamified Utility"** — not a game, but a functional connectio
 | **Priya** — The Secretly Lonely Butterfly | 20, 400 followers, zero deep connections. | Blind match = anonymity to be vulnerable. Permission to go deep. |
 | **Sam** — The Skeptic | 22, tried every app. Cynical but not hopeless. | Anti-addiction signals authenticity. Cards are interesting enough to earn 5 more minutes. |
 
+## Tech Stack
+
+| Layer | Technology | Why |
+|---|---|---|
+| **Frontend** | React Native (Expo) | Cross-platform, founder's React experience, Expo managed workflow |
+| **Backend** | Supabase | Auth + Realtime + Storage + Edge Functions, all-in-one |
+| **Database** | Supabase Postgres | Relational model, RLS for privacy, pgvector for future ML matching |
+| **Real-time** | Supabase Realtime | Broadcast for card reveals, Presence for typing, Postgres Changes for match status |
+| **Auth** | Supabase Auth | Magic link via .edu email, domain restriction |
+| **Push** | Expo Notifications | Cross-platform, rate-limited to 2/day |
+| **QR Verification** | expo-camera + crypto nonces | Mutual scan, tamper-proof |
+| **Geo-fencing** | expo-location | Haversine distance, ~2km campus radius |
+| **Deployment** | EAS Build (mobile) + Vercel (web) | Managed builds, auto-deploy |
+
 ## Design System: "Kind Vibe"
 
 | Element | Approach |
@@ -117,17 +131,30 @@ KindQuest is a **"Gamified Utility"** — not a game, but a functional connectio
 
 ```
 KindQuest/
-├── README.md              # This file — project overview
-├── idea.md                # Full design strategy document (~800 lines of detailed specs)
-├── docs/                  # Detailed design docs (created during build)
-├── app/                   # Application source code
-├── prisma/                # Database schema
-└── public/                # Static assets & pixel art
+├── README.md                              # This file
+├── idea.md                                # Full design strategy (~800 lines)
+├── docs/
+│   └── research/                          # AI startup simulation research
+│       ├── startup-simulation-synthesis.md # Combined findings & decisions
+│       ├── ux-persona-simulation.md       # 49KB persona walk-throughs
+│       ├── tech-architecture.md           # Stack, schema, API, algorithms
+│       └── repo-analysis.md              # Codebase analysis
+├── app/                                   # React Native (Expo) app
+│   ├── app/                               # Expo Router screens
+│   │   ├── (auth)/                        # Login, verify
+│   │   ├── (onboarding)/                  # Vibe Check, avatar, comfort prefs
+│   │   └── (main)/                        # Home, chat, quest, profile
+│   ├── components/                        # avatar/, cards/, chat/, quest/, ui/
+│   ├── lib/                               # supabase, matching, geo, notifications
+│   ├── hooks/                             # useMatch, useChat, useQuest, useAvatar
+│   ├── constants/                         # colors, cards, quests
+│   └── assets/                            # sprites, rooms, items
+├── supabase/
+│   ├── migrations/                        # SQL migrations
+│   ├── functions/                         # Edge functions
+│   └── seed.sql                           # Campus, locations, items seed data
+└── web/                                   # Next.js landing page (optional)
 ```
-
-## Tech Stack
-
-> To be decided during the build phase. This repo is currently in the **design & strategy** stage.
 
 ## Status
 
@@ -155,10 +182,30 @@ KindQuest/
 - [x] Feature roadmap (4 phases)
 - [x] Cultural design principles (Three Laws, Graduation Philosophy)
 
-### Build (Pending)
-- [ ] Tech stack selection
-- [ ] Database schema
-- [ ] Build phase
+### Research (Complete)
+- [x] UX persona simulations — 4 personas walked through entire journey (49KB report)
+- [x] Tech stack selection — React Native (Expo) + Supabase
+- [x] Database schema — 19 Prisma models (Users, Matches, Chat, Quests, Party, Safety)
+- [x] API architecture — Auth, Onboarding, Matching, Chat, Quest, Party, Moderation
+- [x] Matching algorithm — Neuro-Context vector encoding + cosine similarity + safety gating
+- [x] Real-time architecture — Supabase Realtime for card reveals, chat, quest verification
+- [x] MVP scope cut — Core features identified, Phase 2 deferred
+- [x] Critical UX fixes identified — Q6 labels, gender prefs, onboarding persistence, quest locations, cultural avatars
+- [ ] Market research — competitive landscape, SWOT, TAM/SAM/SOM (in progress)
+- [ ] Growth psychology — behavioral audit, Octalysis, funnel modeling (in progress)
+
+### Build (In Progress)
+- [x] Tech stack decided (Expo + Supabase)
+- [x] Database schema designed
+- [x] Project structure designed
+- [ ] Initialize Expo project
+- [ ] Set up Supabase project + migrations
+- [ ] Implement onboarding flow
+- [ ] Build matching algorithm
+- [ ] Implement chat room with Conversation Cards
+- [ ] Quest system + QR verification
+- [ ] Push notifications
+- [ ] Beta testing
 
 ## License
 
